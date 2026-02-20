@@ -2,7 +2,7 @@
 # The name of the executable to be created
 BIN_NAME := pang
 # Compiler used
-CC ?= gcc
+CC ?= emcc
 # Extension of source files used in the project
 SRC_EXT = c
 # Path to the source directory, relative to the makefile
@@ -10,7 +10,7 @@ SRC_PATH = .
 # Space-separated pkg-config libraries used by this project
 LIBS = sdl2 SDL2_mixer SDL2_image SDL2_gfx
 # General compiler flags
-COMPILE_FLAGS = -Wall -Wextra -Wpedantic -Wshadow -Wreturn-type -Wint-conversion -Wstrict-aliasing=2 -Wdouble-promotion
+COMPILE_FLAGS = -O3 -flto -Wall -Wextra -Wpedantic -Wshadow -Wreturn-type -Wint-conversion -Wstrict-aliasing=2 -Wdouble-promotion
 # Additional release-specific flags
 RCOMPILE_FLAGS = -D NDEBUG -Ofast -g0 -s
 # Additional debug-specific flags
@@ -55,8 +55,8 @@ INSTALL_DATA = $(INSTALL) -m 644
 
 # Append pkg-config specific libraries if need be
 ifneq ($(LIBS),)
-	COMPILE_FLAGS += $(shell pkg-config --cflags $(LIBS))
-	LINK_FLAGS += $(shell pkg-config --libs $(LIBS))
+	COMPILE_FLAGS += $(shell sdl2-config --cflags $(LIBS))
+	LINK_FLAGS += $(shell sdl2-config --libs $(LIBS))
 endif
 
 # Verbose option, to output compile and link commands

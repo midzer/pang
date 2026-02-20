@@ -28,8 +28,8 @@
 #define ANIM_RIGHT3 16
 #define ANIM_DEAD 17
 #define ANIM_STOP 18
-#define ANIM_LADDER1 30
-#define ANIM_LADDER2 31
+#define ANIM_LADDER1 28
+#define ANIM_LADDER2 29
 
 #define PLAYER_LEFT 1
 #define PLAYER_RIGHT 2

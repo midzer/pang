@@ -123,7 +123,7 @@ initGfxEngine(void)
 
   window = SDL_CreateWindow("", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, 320, 240, SDL_WINDOW_RESIZABLE | SDL_WINDOW_SHOWN | SDL_WINDOW_ALLOW_HIGHDPI | SDL_WINDOW_UTILITY);
 
-  renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_PRESENTVSYNC);
+  renderer = SDL_CreateRenderer(window, -1, 0);
   SDL_RenderSetLogicalSize(renderer, 320, 240);
   SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
 
@@ -146,6 +146,14 @@ present_frame(void)
   SDL_RenderClear(renderer);
   SDL_RenderCopy(renderer, texture, NULL, NULL);
   SDL_RenderPresent(renderer);
+
+  static Uint32 last_frame = 0;
+  Uint32 now = SDL_GetTicks();
+  
+  if (now - last_frame < 16) {
+      SDL_Delay(16 - (now - last_frame));
+  }
+  last_frame = now;
 }
 
 // image 1 et 3 transparente
@@ -298,6 +306,7 @@ checkController(void)
         break;
     }
   }
+  SDL_Delay(1);
 }
 
 void

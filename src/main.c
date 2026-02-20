@@ -471,7 +471,7 @@ game(void)
 }
 
 int
-main(void)
+main(int argc, char *argv[])
 {
   game();
   sound_deinit();
